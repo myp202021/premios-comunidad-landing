@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunidad VIP — Premios Increíbles</title>
+<meta name="description" content="Únete a la comunidad VIP de Premios Increíbles en WhatsApp. Sorteos diarios, lives exclusivos y premios reales. +6.000 miembros ya participan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Montserrat', sans-serif; color: #fff; background: #0A0A0F; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ── Variables ── */
+:root {
+  --red: #E53935;
+  --red-dark: #C62828;
+  --gold: #FFD700;
+  --gold-dark: #FFC107;
+  --dark: #0A0A0F;
+  --dark-card: #141418;
+  --dark-lighter: #1C1C24;
+  --green-wa: #25D366;
+  --green-wa-dark: #1EBE5A;
+  --white: #FFFFFF;
+  --gray: #9CA3AF;
+  --gray-light: #D1D5DB;
+}
+
+.container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 1024px) { .container { max-width: 960px; } }
+
+/* ── Navbar ── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  background: rgba(10,10,15,0.95); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.navbar-inner {
+  max-width: 960px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.navbar-logo img { height: 40px; width: auto; }
+.navbar-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 8px;
+  background: var(--green-wa); color: #fff;
+  font-weight: 700; font-size: 13px; transition: background 0.3s;
+}
+.navbar-cta:hover { background: var(--green-wa-dark); }
+
+/* ── Hero ── */
+.hero {
+  padding: 100px 0 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(229,57,53,0.25) 0%, transparent 60%),
+              radial-gradient(circle at 30% 80%, rgba(255,215,0,0.1) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-logo {
+  width: 140px; height: 140px; margin: 0 auto 24px;
+  border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 60px rgba(229,57,53,0.4), 0 0 120px rgba(229,57,53,0.15);
+}
+.hero-badge {
+  display: inline-block; padding: 6px 16px; border-radius: 9999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(255,215,0,0.3); background: rgba(255,215,0,0.08);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: 32px; font-weight: 900; line-height: 1.15;
+  margin-bottom: 16px; letter-spacing: -0.02em;
+}
+@media (min-width: 640px) { .hero h1 { font-size: 40px; } }
+.hero h1 .gold { color: var(--gold); }
+.hero-sub {
+  font-size: 16px; color: var(--gray-light); line-height: 1.7;
+  margin-bottom: 32px; max-width: 440px; margin-left: auto; margin-right: auto;
+}
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px; border-radius: 12px;
+  background: var(--green-wa); color: #fff;
+  font-weight: 800; font-size: 18px;
+  box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+  transition: all 0.3s; border: none; cursor: pointer;
+}
+.btn-wa:hover { background: var(--green-wa-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.4); }
+.btn-wa svg { width: 24px; height: 24px; fill: #fff; }
+.hero-trust {
+  margin-top: 16px; font-size: 12px; color: var(--gray);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* ── Stats ── */
+.stats {
+  padding: 48px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center;
+}
+.stat-value {
+  font-size: 28px; font-weight: 900; margin-bottom: 4px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat-label { font-size: 12px; color: var(--gray); font-weight: 600; }
+
+/* ── Benefits ── */
+.benefits { padding: 64px 0; }
+.section-title {
+  font-size: 24px; font-weight: 900; text-align: center;
+  margin-bottom: 12px; letter-spacing: -0.02em;
+}
+@media (min-width: 640px) { .section-title { font-size: 28px; } }
+.section-sub {
+  text-align: center; color: var(--gray); font-size: 14px;
+  margin-bottom: 40px; max-width: 400px; margin-left: auto; margin-right: auto;
+}
+.benefit-card {
+  background: var(--dark-card); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px; padding: 24px; margin-bottom: 16px;
+  display: flex; align-items: flex-start; gap: 16px;
+  transition: border-color 0.3s;
+}
+.benefit-card:hover { border-color: rgba(229,57,53,0.3); }
+.benefit-icon {
+  width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(229,57,53,0.15), rgba(255,215,0,0.1));
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.benefit-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: #fff; }
+.benefit-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* ── Sorteo Actual ── */
+.sorteo-actual {
+  padding: 64px 0; position: relative; overflow: hidden;
+}
+.sorteo-actual::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(229,57,53,0.08) 0%, transparent 100%);
+}
+.sorteo-card {
+  position: relative; z-index: 1;
+  background: var(--dark-card); border: 2px solid var(--red);
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 0 60px rgba(229,57,53,0.15);
+}
+.sorteo-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.sorteo-body { padding: 28px; text-align: center; }
+.sorteo-prize {
+  font-size: 28px; font-weight: 900; margin-bottom: 4px;
+  background: linear-gradient(135deg, var(--gold), #FFA000);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sorteo-desc { font-size: 14px; color: var(--gray-light); margin-bottom: 8px; }
+.sorteo-date {
+  display: inline-block; padding: 6px 14px; border-radius: 8px;
+  background: rgba(229,57,53,0.15); border: 1px solid rgba(229,57,53,0.3);
+  font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 20px;
+}
+.sorteo-prices {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;
+}
+.price-option {
+  background: var(--dark-lighter); border-radius: 12px; padding: 14px 8px;
+  border: 1px solid rgba(255,255,255,0.06); text-align: center;
+}
+.price-qty { font-size: 20px; font-weight: 900; color: var(--gold); }
+.price-label { font-size: 10px; color: var(--gray); margin-bottom: 6px; }
+.price-value { font-size: 16px; font-weight: 800; color: #fff; }
+
+/* ── Ganadores ── */
+.ganadores { padding: 64px 0; }
+.ganadores-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.ganador-card {
+  background: var(--dark-card); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px; padding: 20px; text-align: center;
+}
+.ganador-emoji { font-size: 32px; margin-bottom: 8px; }
+.ganador-name { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.ganador-prize { font-size: 12px; color: var(--gold); font-weight: 600; }
+
+/* ── Founders ── */
+.founders { padding: 64px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+.founders-card {
+  background: var(--dark-card); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px; overflow: hidden;
+}
+.founders-img { width: 100%; object-fit: contain; }
+.founders-body { padding: 24px; }
+.founders-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.founders-body p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+.founders-loc {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 12px; font-size: 12px; color: var(--gray); font-weight: 600;
+}
+
+/* ── CTA Final ── */
+.cta-final {
+  padding: 80px 0; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-final::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 100%, rgba(229,57,53,0.2) 0%, transparent 60%),
+              radial-gradient(circle at 50% 0%, rgba(255,215,0,0.08) 0%, transparent 40%);
+}
+.cta-final .container { position: relative; z-index: 1; }
+.cta-final h2 { font-size: 28px; font-weight: 900; margin-bottom: 12px; }
+@media (min-width: 640px) { .cta-final h2 { font-size: 34px; } }
+.cta-final .cta-sub { font-size: 15px; color: var(--gray-light); margin-bottom: 32px; }
+
+/* ── Footer ── */
+.footer-simple {
+  padding: 32px 0; text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-logo { height: 36px; margin: 0 auto 12px; }
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 12px; }
+.footer-links a { font-size: 13px; color: var(--gray); font-weight: 600; transition: color 0.3s; }
+.footer-links a:hover { color: #fff; }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="https://premiosincreibles.cl" class="navbar-logo">
+      <img src="https://www.premiosincreibles.cl/wp-content/uploads/2026/01/cabecera_logotipo.png" alt="Premios Increíbles">
+    </a>
+    <a href="https://www.whatsapp.com/channel/0029VbC7wmLGk1FykdYaGo3Z/" target="_blank" class="navbar-cta">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Unirme
+    </a>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-logo">
+      <img src="https://www.premiosincreibles.cl/wp-content/uploads/2026/01/participar_imagen.png" alt="Premios Increíbles">
+    </div>
+    <span class="hero-badge">+6.000 miembros activos</span>
+    <h1>&iexcl;S&eacute; parte de nuestra <span class="gold">Comunidad VIP!</span></h1>
+    <p class="hero-sub">&Uacute;nete al canal oficial de WhatsApp. Sorteos diarios, lives exclusivos, premios extras y promociones que no encontrar&aacute;s en ning&uacute;n otro lado.</p>
+    <a href="https://www.whatsapp.com/channel/0029VbC7wmLGk1FykdYaGo3Z/" target="_blank" class="btn-wa">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Unirme al Canal Oficial
+    </a>
+    <p class="hero-trust">&NoBreak;&#x1f512; Canal 100% seguro. No enviaremos spam y tu n&uacute;mero se mantendr&aacute; privado.</p>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-value">6.000+</div>
+        <div class="stat-label">Miembros activos</div>
+      </div>
+      <div>
+        <div class="stat-value">365</div>
+        <div class="stat-label">Sorteos al a&ntilde;o</div>
+      </div>
+      <div>
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Ganadores reales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BENEFITS ========== -->
+<section class="benefits">
+  <div class="container">
+    <h2 class="section-title">&iquest;Qu&eacute; ganas al unirte?</h2>
+    <p class="section-sub">Beneficios exclusivos para miembros de la comunidad</p>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">&#127921;</div>
+      <div>
+        <h3>Sorteos diarios exclusivos</h3>
+        <p>Participa todos los d&iacute;as en sorteos r&aacute;pidos con premios reales. Solo para miembros del canal.</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">&#127909;</div>
+      <div>
+        <h3>Lives y sorteos en vivo</h3>
+        <p>S&eacute; el primero en ver los sorteos en directo por Instagram. Reacciones reales, ganadores reales.</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">&#127873;</div>
+      <div>
+        <h3>Premios extras y promociones</h3>
+        <p>Cupones de descuento, stickers de regalo y promociones exclusivas que no se publican en redes.</p>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">&#128276;</div>
+      <div>
+        <h3>Ent&eacute;rate primero</h3>
+        <p>Conoce los sorteos especiales antes que nadie. Acceso anticipado a los mejores premios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section class="como-funciona" style="padding:64px 0;border-top:1px solid rgba(255,255,255,0.06);">
+  <div class="container">
+    <h2 class="section-title">&iquest;C&oacute;mo funciona la comunidad?</h2>
+    <p class="section-sub">3 pasos para empezar a ganar</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div style="text-align:center;background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px 20px;">
+        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:900;">1</div>
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">Únete al canal</h3>
+        <p style="font-size:13px;color:var(--gray);line-height:1.6;">Haz clic en el bot&oacute;n verde y &uacute;nete al canal oficial de WhatsApp. Es gratis y tu n&uacute;mero queda privado.</p>
+      </div>
+      <div style="text-align:center;background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px 20px;">
+        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:900;">2</div>
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">Recibe contenido exclusivo</h3>
+        <p style="font-size:13px;color:var(--gray);line-height:1.6;">Sorteos diarios, cupones de descuento, avisos de lives y promociones que no se publican en redes sociales.</p>
+      </div>
+      <div style="text-align:center;background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px 20px;">
+        <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;font-weight:900;">3</div>
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">Participa y gana</h3>
+        <p style="font-size:13px;color:var(--gray);line-height:1.6;">Compra tus stickers, participa en los sorteos diarios, dominicales y especiales. &iexcl;Ganadores reales todos los d&iacute;as!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TIPOS DE SORTEO ========== -->
+<section style="padding:64px 0;">
+  <div class="container">
+    <h2 class="section-title">3 tipos de sorteos, 3 formas de ganar</h2>
+    <p class="section-sub">Algo para cada d&iacute;a de la semana</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="background:linear-gradient(180deg,rgba(229,57,53,0.12) 0%,var(--dark-card) 100%);border:1px solid rgba(229,57,53,0.2);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:12px;">&#9728;&#65039;</div>
+        <h3 style="font-size:16px;font-weight:800;margin-bottom:4px;color:var(--gold);">Sorteos Diarios</h3>
+        <p style="font-size:11px;color:var(--gray);margin-bottom:12px;">EL H&Aacute;BITO</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.6;">Premios r&aacute;pidos todos los d&iacute;as. Mantienen la adrenalina arriba y la comunidad activa. Cada d&iacute;a es una nueva oportunidad.</p>
+      </div>
+      <div style="background:linear-gradient(180deg,rgba(255,215,0,0.1) 0%,var(--dark-card) 100%);border:1px solid rgba(255,215,0,0.2);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:12px;">&#127775;</div>
+        <h3 style="font-size:16px;font-weight:800;margin-bottom:4px;color:var(--gold);">Sorteos Dominicales</h3>
+        <p style="font-size:11px;color:var(--gray);margin-bottom:12px;">EL RITUAL</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.6;">Premios m&aacute;s grandes cada domingo. El evento semanal de la comunidad. Lives, expectativa y reacciones en vivo.</p>
+      </div>
+      <div style="background:linear-gradient(180deg,rgba(229,57,53,0.15) 0%,var(--dark-card) 100%);border:2px solid var(--red);border-radius:16px;padding:28px;text-align:center;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:6px;text-transform:uppercase;">Pr&oacute;ximo: 19 julio</div>
+        <div style="font-size:40px;margin-bottom:12px;">&#128165;</div>
+        <h3 style="font-size:16px;font-weight:800;margin-bottom:4px;color:var(--gold);">Sorteos Especiales</h3>
+        <p style="font-size:11px;color:var(--gray);margin-bottom:12px;">EL GRAN PREMIO</p>
+        <p style="font-size:13px;color:var(--gray-light);line-height:1.6;">Cada 45 d&iacute;as, premios enormes: autos, millones, viajes. El coraz&oacute;n de Premios Incre&iacute;bles. <strong style="color:#fff;">$1.000.000 mensual x 12 meses</strong> en la 5&ordf; edici&oacute;n.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXCLUSIVO COMUNIDAD ========== -->
+<section style="padding:64px 0;border-top:1px solid rgba(255,255,255,0.06);">
+  <div class="container">
+    <h2 class="section-title">Exclusivo para la <span class="gold">comunidad</span></h2>
+    <p class="section-sub">Lo que los miembros VIP reciben y el resto no</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="background:var(--dark-card);border:1px solid rgba(255,215,0,0.15);border-radius:16px;padding:24px;border-left:4px solid var(--gold);">
+        <div style="font-size:24px;margin-bottom:8px;">&#127380;</div>
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Cupones VIP</h3>
+        <p style="font-size:12px;color:var(--gray);line-height:1.6;">Descuentos exclusivos en stickers que solo se comparten por el canal. M&aacute;s stickers por menos plata.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,215,0,0.15);border-radius:16px;padding:24px;border-left:4px solid var(--gold);">
+        <div style="font-size:24px;margin-bottom:8px;">&#128227;</div>
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Preventa de sorteos</h3>
+        <p style="font-size:12px;color:var(--gray);line-height:1.6;">Ent&eacute;rate de los sorteos especiales antes que nadie y compra los mejores n&uacute;meros primero.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,215,0,0.15);border-radius:16px;padding:24px;border-left:4px solid var(--gold);">
+        <div style="font-size:24px;margin-bottom:8px;">&#127911;</div>
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Podcast y behind the scenes</h3>
+        <p style="font-size:12px;color:var(--gray);line-height:1.6;">Accede al podcast de Bobby y Pablo, detr&aacute;s de c&aacute;maras de los sorteos y contenido que no va a redes.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,215,0,0.15);border-radius:16px;padding:24px;border-left:4px solid var(--gold);">
+        <div style="font-size:24px;margin-bottom:8px;">&#127881;</div>
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Sorteos flash solo WhatsApp</h3>
+        <p style="font-size:12px;color:var(--gray);line-height:1.6;">Sorteos rel&aacute;mpago que se anuncian solo en el canal. Si no est&aacute;s, te los pierdes.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,215,0,0.15);border-radius:16px;padding:24px;border-left:4px solid var(--gold);">
+        <div style="font-size:24px;margin-bottom:8px;">&#128250;</div>
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Aviso de lives en vivo</h3>
+        <p style="font-size:12px;color:var(--gray);line-height:1.6;">Te avisamos cuando arranca cada live de sorteo en Instagram para que no te lo pierdas.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,215,0,0.15);border-radius:16px;padding:24px;border-left:4px solid var(--gold);">
+        <div style="font-size:24px;margin-bottom:8px;">&#129309;</div>
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Comunidad real</h3>
+        <p style="font-size:12px;color:var(--gray);line-height:1.6;">M&aacute;s de 6.000 personas que comparten la misma ilusi&oacute;n. Historias de ganadores, reacciones y buena onda.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;">
+      <a href="https://www.whatsapp.com/channel/0029VbC7wmLGk1FykdYaGo3Z/" target="_blank" class="btn-wa">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quiero ser parte &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SORTEO ACTUAL ========== -->
+<section class="sorteo-actual">
+  <div class="container">
+    <h2 class="section-title">Sorteo activo ahora</h2>
+    <p class="section-sub">5&ordf; Edici&oacute;n &mdash; El m&aacute;s grande hasta ahora</p>
+
+    <div class="sorteo-card">
+      <img src="https://www.premiosincreibles.cl/wp-content/uploads/2026/05/Flash-Sin-Fecha.jpeg" alt="Gran Sorteo Premios Increíbles" class="sorteo-img">
+      <div class="sorteo-body">
+        <div class="sorteo-prize">$1.000.000 mensual x 12 meses</div>
+        <p class="sorteo-desc">Un sueldo de un mill&oacute;n de pesos todos los meses durante un a&ntilde;o completo</p>
+        <div class="sorteo-date">&#128197; 19 de julio 2026 &middot; 21:00 hrs &middot; Instagram Live</div>
+
+        <div class="sorteo-prices">
+          <div class="price-option">
+            <div class="price-qty">2</div>
+            <div class="price-label">stickers</div>
+            <div class="price-value">$5.000</div>
+          </div>
+          <div class="price-option">
+            <div class="price-qty">8</div>
+            <div class="price-label">stickers</div>
+            <div class="price-value">$10.000</div>
+          </div>
+          <div class="price-option">
+            <div class="price-qty">20</div>
+            <div class="price-label">stickers</div>
+            <div class="price-value">$20.000</div>
+          </div>
+        </div>
+
+        <a href="https://premiosincreibles.cl" target="_blank" class="btn-wa" style="background:var(--red);box-shadow:0 8px 32px rgba(229,57,53,0.35);">
+          Comprar stickers &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GANADORES ========== -->
+<section class="ganadores">
+  <div class="container">
+    <h2 class="section-title">Ganadores reales</h2>
+    <p class="section-sub">Personas de verdad que ya ganaron con Premios Incre&iacute;bles</p>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+      <div class="ganador-card">
+        <div class="ganador-emoji">&#127942;</div>
+        <div class="ganador-name">Francis Merino</div>
+        <div class="ganador-prize">Moto 0km</div>
+      </div>
+      <div class="ganador-card">
+        <div class="ganador-emoji">&#128176;</div>
+        <div class="ganador-name">Daniel Quinteros</div>
+        <div class="ganador-prize">$10.000.000</div>
+      </div>
+      <div class="ganador-card">
+        <div class="ganador-emoji">&#127881;</div>
+        <div class="ganador-name">Javiera Rivas</div>
+        <div class="ganador-prize">$1.000.000</div>
+      </div>
+      <div class="ganador-card">
+        <div class="ganador-emoji">&#11088;</div>
+        <div class="ganador-name">Patricia Parra</div>
+        <div class="ganador-prize">$1.000.000</div>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:13px;color:var(--gray);margin-top:20px;margin-bottom:8px;">Y cientos de ganadores m&aacute;s en sorteos diarios y dominicales...</p>
+    <p style="text-align:center;font-size:12px;color:var(--gray);">Todos los sorteos son verificados ante notario p&uacute;blico Eduardo Esteban Roco Campos, &Ntilde;u&ntilde;oa.</p>
+  </div>
+</section>
+
+<!-- ========== CONFIANZA ========== -->
+<section style="padding:64px 0;border-top:1px solid rgba(255,255,255,0.06);">
+  <div class="container">
+    <h2 class="section-title">&iquest;Por qu&eacute; confiar en Premios Incre&iacute;bles?</h2>
+    <p class="section-sub">No somos an&oacute;nimos. Somos personas reales con un negocio real.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px;">
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;display:flex;align-items:flex-start;gap:14px;">
+        <div style="font-size:28px;flex-shrink:0;">&#9989;</div>
+        <div>
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:4px;">Sorteos ante notario</h3>
+          <p style="font-size:12px;color:var(--gray);line-height:1.6;">Cada sorteo especial es verificado y certificado ante notario p&uacute;blico. Legalidad total.</p>
+        </div>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;display:flex;align-items:flex-start;gap:14px;">
+        <div style="font-size:28px;flex-shrink:0;">&#127909;</div>
+        <div>
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:4px;">Lives en vivo por Instagram</h3>
+          <p style="font-size:12px;color:var(--gray);line-height:1.6;">Los sorteos se hacen en vivo. Ves el proceso completo, sin edici&oacute;n, sin trucos.</p>
+        </div>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;display:flex;align-items:flex-start;gap:14px;">
+        <div style="font-size:28px;flex-shrink:0;">&#128205;</div>
+        <div>
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:4px;">Oficina real en Las Condes</h3>
+          <p style="font-size:12px;color:var(--gray);line-height:1.6;">Charles Hamilton #317, Las Condes. Atenci&oacute;n de lunes a domingo, 10:00 a 19:00 hrs.</p>
+        </div>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;display:flex;align-items:flex-start;gap:14px;">
+        <div style="font-size:28px;flex-shrink:0;">&#128100;</div>
+        <div>
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:4px;">Fundadores dan la cara</h3>
+          <p style="font-size:12px;color:var(--gray);line-height:1.6;">Bobby y Pablo est&aacute;n en cada live, cada sorteo, cada podcast. No se esconden detr&aacute;s de una marca.</p>
+        </div>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;display:flex;align-items:flex-start;gap:14px;">
+        <div style="font-size:28px;flex-shrink:0;">&#128179;</div>
+        <div>
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:4px;">Pago seguro</h3>
+          <p style="font-size:12px;color:var(--gray);line-height:1.6;">Webpay, Khipu y Mach. Plataformas de pago certificadas en Chile. Tu dinero est&aacute; protegido.</p>
+        </div>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px;display:flex;align-items:flex-start;gap:14px;">
+        <div style="font-size:28px;flex-shrink:0;">&#128222;</div>
+        <div>
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:4px;">Contacto directo</h3>
+          <p style="font-size:12px;color:var(--gray);line-height:1.6;">WhatsApp +56 9 4972 5433. Respuesta real de personas reales, no bots.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOUNDERS ========== -->
+<section class="founders">
+  <div class="container">
+    <div class="founders-card">
+      <img src="https://www.premiosincreibles.cl/wp-content/uploads/2026/01/Bobby-y-pablo-e1768406527187.jpeg" alt="Bobby y Pablo - Fundadores Premios Increíbles" class="founders-img">
+      <div class="founders-body">
+        <h3>Bobby y Pablo</h3>
+        <p>Los fundadores de Premios Incre&iacute;bles. Personas reales, con oficina real, que dan la cara en cada sorteo. Transparencia y confianza desde el d&iacute;a uno.</p>
+        <div class="founders-loc">
+          &#128205; Charles Hamilton #317, Las Condes, Santiago
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section style="padding:64px 0;border-top:1px solid rgba(255,255,255,0.06);">
+  <div class="container">
+    <h2 class="section-title">Preguntas frecuentes</h2>
+    <p class="section-sub">Lo que m&aacute;s nos preguntan</p>
+
+    <div style="max-width:700px;margin:0 auto;">
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;color:var(--gold);">&iquest;Es gratis unirse al canal de WhatsApp?</h3>
+        <p style="font-size:13px;color:var(--gray);line-height:1.7;">S&iacute;, 100% gratis. El canal es para que recibas informaci&oacute;n de sorteos, promociones y contenido exclusivo. Solo pagas si decides comprar stickers para participar.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;color:var(--gold);">&iquest;Mi n&uacute;mero queda visible?</h3>
+        <p style="font-size:13px;color:var(--gray);line-height:1.7;">No. Es un canal de WhatsApp (no un grupo). Tu n&uacute;mero es completamente privado. Nadie m&aacute;s puede verlo, ni siquiera otros miembros.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;color:var(--gold);">&iquest;C&oacute;mo s&eacute; que los sorteos son reales?</h3>
+        <p style="font-size:13px;color:var(--gray);line-height:1.7;">Todos los sorteos especiales son certificados ante notario p&uacute;blico. Los sorteos se hacen en vivo por Instagram donde cualquier persona puede ver el proceso completo. Los ganadores son personas reales que comparten sus reacciones.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;color:var(--gold);">&iquest;C&oacute;mo compro stickers?</h3>
+        <p style="font-size:13px;color:var(--gray);line-height:1.7;">Desde la web premiosincreibles.cl puedes comprar con Webpay, Khipu o Mach. Desde $5.000 por 2 stickers. Mientras m&aacute;s compras, menor el precio por sticker.</p>
+      </div>
+      <div style="background:var(--dark-card);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px 24px;margin-bottom:12px;">
+        <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;color:var(--gold);">&iquest;Me van a mandar spam?</h3>
+        <p style="font-size:13px;color:var(--gray);line-height:1.7;">No. Publicamos contenido relevante: avisos de sorteos, resultados, cupones y contenido exclusivo. Sin cadenas, sin spam, sin mensajes innecesarios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section class="cta-final">
+  <div class="container">
+    <h2>&iexcl;No te quedes <span class="gold">fuera!</span></h2>
+    <p class="cta-sub">&Uacute;nete gratis a la comunidad m&aacute;s grande de sorteos en Chile.</p>
+    <a href="https://www.whatsapp.com/channel/0029VbC7wmLGk1FykdYaGo3Z/" target="_blank" class="btn-wa">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Unirme al Canal Oficial
+    </a>
+    <p class="hero-trust" style="margin-top:16px;">&#x1f512; Canal 100% seguro. Tu n&uacute;mero se mantiene privado.</p>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer-simple">
+  <img src="https://www.premiosincreibles.cl/wp-content/uploads/2026/01/pie_logotipo.png" alt="Premios Increíbles" class="footer-logo">
+  <div class="footer-links">
+    <a href="https://premiosincreibles.cl" target="_blank">Sitio web</a>
+    <a href="https://www.instagram.com/premiosincreibles.cl/" target="_blank">Instagram</a>
+    <a href="https://wa.me/56949725433" target="_blank">WhatsApp</a>
+  </div>
+  <p class="footer-copy">&copy; 2026 Premios Incre&iacute;bles. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
